@@ -15,7 +15,6 @@ import shutil
 import signal
 import subprocess
 import sys
-import threading
 import time
 import uuid
 from dataclasses import dataclass
@@ -285,7 +284,8 @@ def run_batch(
 
     batch_dir = workspace_root / "analysis" / "reverse-batches" / batch_id
     batch_dir.mkdir(parents=True, exist_ok=False)
-    deadline = time.monotonic() + timeout_s
+    batch_started = time.monotonic()
+    deadline = batch_started + timeout_s
     prepared = _prepare_sessions(
         tasks,
         worker_home=worker_home,
@@ -328,7 +328,7 @@ def run_batch(
         "task_count": len(results),
         "max_concurrency": min(max_workers, len(results)),
         "timeout_seconds": timeout_s,
-        "duration_seconds": round(timeout_s - max(0, deadline - time.monotonic()), 3),
+        "duration_seconds": round(time.monotonic() - batch_started, 3),
         "succeeded": succeeded,
         "failed": failed,
         "results": results,
