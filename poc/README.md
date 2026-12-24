@@ -1,5 +1,10 @@
 # FreeHand APK Agent Engine — PoC
 
+## Phase 2 real integration
+
+See [PoC 第二阶段：真实业务联调操作指导](PHASE2_REAL_INTEGRATION_GUIDE.md) for model configuration, remote MCP access, APK upload, and single-/four-Worker validation.
+
+
 This PoC validates the V1.0 runtime topology in one Docker container:
 
 - one Main Agent using the native FreeHand interactive TUI;
