@@ -28,12 +28,13 @@ The tests use a local fake Responses API and a local fake Streamable HTTP MCP se
 
 The integration tests verify:
 
-1. Main Agent session creation, role prompt injection, and startup in a real FreeHand TUI attached to a pseudo-terminal.
-2. Worker Home isolation: app-reverse is present only in Worker Home.
-3. Four independent Headless Sessions with unique workspaces.
-4. Each Worker calls the fake Streamable HTTP MCP endpoint through the FreeHand MCP CLI.
-5. The Runner waits for the complete batch and collects all four final responses.
-6. The observed MCP tool-call concurrency reaches at least two and never exceeds four.
+1. Main Agent session creation, role prompt injection, and startup in a real FreeHand TUI attached to a pseudo-terminal. The TUI's native interactive tool set includes Bash and request_user_input.
+2. Headless Worker sessions receive only the Bash tool; request_user_input is a TUI interaction capability, not an MCP tool.
+3. Worker Home isolation: app-reverse is present only in Worker Home.
+4. Four independent Headless Sessions with unique workspaces.
+5. Each Worker calls the fake Streamable HTTP MCP endpoint through the FreeHand MCP CLI.
+6. The Runner waits for the complete batch and collects all four final responses.
+7. The observed MCP tool-call concurrency reaches at least two and never exceeds four.
 
 ## 3. Start the analysis container
 
