@@ -64,8 +64,8 @@ ssh -N \
 
 - `<B_SSH_USER>`：服务器 B 的 SSH 用户。
 - `<B_SSH_IP>`：服务器 B 的内网 IP 或服务器 A 可访问的 SSH 地址。
-- 服务器 B 上的 MCP 服务仍使用 `127.0.0.1:8080) 监听。
-- 服务器 A 本机的 `127.0.0.1:18080` 转发到服务器 B 的 `127.0.0.1:8080)。
+- 服务器 B 上的 MCP 服务仍使用 `127.0.0.1:8080` 监听。
+- 服务器 A 本机的 `127.0.0.1:18080` 转发到服务器 B 的 `127.0.0.1:8080`。
 
 在服务器 A 另一个终端检查：
 
@@ -81,7 +81,7 @@ http://127.0.0.1:18080/mcp
 
 注意：这是服务器 A 通过隧道访问服务器 B 的地址；不是修改服务器 B 原有 MCP Endpoint。
 
-本指导的 Docker 命令使用 Linux 的 `--network host)，使容器能够访问服务器 A 宿主机的 SSH 隧道。若服务器 A 不是 Linux Docker 主机，Codex 应按实际 Docker 网络调整，不得直接沿用该网络参数。
+本指导的 Docker 命令使用 Linux 的 `--network host`，使容器能够访问服务器 A 宿主机的 SSH 隧道。若服务器 A 不是 Linux Docker 主机，Codex 应按实际 Docker 网络调整，不得直接沿用该网络参数。
 
 ## 4. 配置大模型服务
 
@@ -197,8 +197,8 @@ python /opt/apk-agent/poc/apk_agent_poc/prepare_homes.py \
 检查 MCP 配置：
 
 ```bash
-FREEHAND_HOME=/opt/apk-agent/freehand-main freehand mcp list
-FREEHAND_HOME=/opt/apk-agent/freehand-worker freehand mcp list
+FREEHAND_HOME=/opt/apk-agent/freehand-main freehand mcp
+FREEHAND_HOME=/opt/apk-agent/freehand-worker freehand mcp
 ```
 
 验收：
