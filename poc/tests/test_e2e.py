@@ -342,6 +342,11 @@ def test_four_headless_workers_run_concurrently_and_call_streamable_http_mcp(
         assert len({item["workspace"] for item in result["results"]}) == 4
         assert mcp_server.calls and set(mcp_server.calls) == {"R1", "R2", "R3", "R4"}
         assert 2 <= mcp_server.max_active <= 4
+        worker_prompt_requests = [
+            request for request in model.requests
+            if "REVERSE_POC_PROMPT" in str(request.get("instructions"))
+        ]
+        assert len(worker_prompt_requests) >= 4
 
         for item in result["results"]:
             session_prompt = Path(item["session_dir"]) / "prompt.md"
@@ -426,6 +431,12 @@ def test_main_agent_starts_in_native_tui_with_its_own_prompt(
             time.sleep(0.1)
 
         assert observed, "FreeHand TUI did not send a request using the Main Agent prompt"
+        main_requests = [
+            request for request in model.requests
+            if "MAIN_POC_PROMPT" in str(request.get("instructions"))
+        ]
+        assert main_requests
+        assert [tool.get("name") for tool in main_requests[0].get("tools", [])] == ["bash"]
         assert process.poll() is None, "FreeHand TUI exited before the smoke test completed"
     finally:
         reader_stop.set()
