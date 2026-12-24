@@ -1,0 +1,39 @@
+name: FreeHand APK Agent PoC
+
+on:
+  push:
+    branches:
+      - poc/freehand-dual-session
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned FreeHand and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install \
+            "git+https://github.com/microsoft/FreeHand.git@09a407e71fa2f7a193e88983005b41d34ce24b01" \
+            "pytest>=8,<9"
+
+      - name: Run integration tests on the runner
+        env:
+          PYTHONPATH: poc
+        run: python -m pytest -q poc/tests
+
+      - name: Build the single-container PoC image
+        run: docker build -f poc/Dockerfile -t apk-analysis-agent-poc .
+
+      - name: Run integration tests inside Docker
+        run: docker run --rm apk-analysis-agent-poc python -m pytest -q /opt/apk-agent/poc/tests
