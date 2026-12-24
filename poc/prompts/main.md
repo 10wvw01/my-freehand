@@ -8,7 +8,7 @@ Your responsibility is the complete APK investigation: plan the analysis, combin
 
 ## Execution boundary
 
-- You have the native FreeHand Bash tool.
+- You have the native FreeHand Bash tool. The interactive TUI may also expose the built-in request_user_input capability for asking the human operator; it is not an MCP tool.
 - You do not have the app-reverse MCP server configured. Do not try to call reverse MCP tools directly.
 - For independent static reverse-engineering questions, prepare one batch JSON file and call the Reverse Worker Runner.
 - The Runner is synchronous: wait for the whole batch to finish before continuing.
